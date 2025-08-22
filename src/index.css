@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Hide scrollbar for horizontal axis */
+.custom-scrollbar::-webkit-scrollbar:horizontal {
+  display: none;
+}
+
+/* Vertical scrollbar width */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px; /* thickness of scrollbar */
+}
+
+/* Track (background) */
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Handle (thumb) */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #a3a3a3; /* Tailwind's gray-400 */
+  border-radius: 9999px; /* fully rounded */
+}
+
+/* For Firefox */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #8b71bd  transparent;
+}

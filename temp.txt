@@ -1,0 +1,147 @@
+import React from "react";
+import NavbarTop from "../components/NavbarTop";
+import Navbar from "../components/Navbar";
+import UserInput from "../components/UserInput";
+import { useLocation } from "react-router-dom";
+import HistoryChat from "../components/HistoryChat";
+
+const PastConversations = () => {
+  const { state } = useLocation();
+  console.log(state);
+  
+
+  return (
+    <div className="h-screen ">
+      <NavbarTop />
+      <div className="flex">
+        <Navbar
+        // chatHistory={chatHistory}
+        />
+
+        <div className=" p-2 w-[88vw]  flex flex-col justify-between h-[96.4vh] gap-y-3 pt-10 bg-[#efe8fd]">
+          <div className="">
+            <h2 className="text-[#9785BA] text-3xl font-bold ml-4 text-center">
+              Conversation History
+            </h2>
+          </div>
+
+          <div className=" h-[80vh] flex flex-col gap-y-4 ">
+            <h2 className="text-black font-semibold text-lg pl-5 ">
+              Today's Chats
+            </h2>
+            <div className=" h-[70vh] flex flex-col justify-end-safe gap-y-3 p-5 overflow-y-auto custom-scrollbar ">
+              {state.map((e, idx) => (
+                <HistoryChat chats={e} key={idx} />
+              ))}
+            </div>
+          </div>
+
+          <div className="">
+            <UserInput disabled={true} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PastConversations;
+
+//  PAST CONVERSATIONS VIEW
+
+// return (
+//   <div className="bg-gradient-to-r from-[#e7dcfd] to-[#9785BA] p-2 w-[88vw]  flex flex-col justify-between h-[96.4vh] gap-y-3">
+//     <div className="">
+//       <h2 className="text-[#9785BA] text-3xl font-bold ml-4 text-center">Conversation History</h2>
+//     </div>
+
+//     <div className="">
+//       <UserInput />
+//     </div>
+//   </div>
+// );
+
+
+
+
+
+
+HISTORY 
+
+
+import React from "react";
+import { AiOutlineDislike, AiOutlineLike } from "react-icons/ai";
+import { CiStar } from "react-icons/ci";
+import { FaStar } from "react-icons/fa";
+
+const HistoryChat = ({ chats }) => {
+  const { chat, feedback } = chats;
+    
+
+  return (
+    <div className="bg-[#BFACE2]">
+      {chat.map((c, idx) => {
+        return (
+          <div key={idx} className="flex gap-x-4 px-4 py-2">
+            <div className="min-w-14">
+              <img
+                src={c.user === "You" ? "./user.png" : "./logo.png"}
+                alt={c.user}
+                className="w-13 h-13 rounded-full"
+              />
+            </div>
+
+            <div className="flex flex-col gap-y-4">
+              <div>
+                <h2 className="font-bold">{c.user}</h2>
+                <h5 className="text-sm">{c.message}</h5>
+              </div>
+
+              <div className="flex gap-x-4">
+                <p className="text-xs text-gray-700 min-w-fit">{c.time}</p>
+
+                {c.user === "You" ? null : chat.length !== idx + 1 ? (
+                  // Like / Dislike (for all except last message)
+                  <div className="flex gap-x-2 justify-center items-center text-md">
+                    <AiOutlineLike
+                      className={`cursor-pointer ${
+                        c.likeStatus === "Liked" ? "text-blue-500" : ""
+                      }`}
+                    />
+                    <AiOutlineDislike
+                      className={`cursor-pointer ${
+                        c.likeStatus === "Disliked" ? "text-red-500" : ""
+                      }`}
+                    />
+                  </div>
+                ) : (
+                  // Star rating (only for last message)
+                  <div className="flex justify-center items-center">
+                    {[...Array(5)].map((_, i) =>
+                      feedback.stars <= i ? (
+                        <CiStar
+                          className="text-black text-md"
+                          key={i}
+                        />
+                      ) : (
+                        <FaStar
+                          className="text-black text-sm"
+                          key={i}
+                        />
+                      )
+                    )}
+                  </div>
+                )}
+              </div>
+                {(c.user !== "You" && feedback.feedback && idx+1 === chat.length) ? (<div>
+                    <span className="font-bold">Feedback: </span> {feedback.feedback}
+                </div>) : (<></>)}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default HistoryChat;
